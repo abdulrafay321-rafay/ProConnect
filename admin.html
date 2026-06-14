@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrConnect - Internal Admin Terminal</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <!-- Visually Distinct Admin Navigation Bar (Using dark-red styling theme) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="admin.html">🔒 PrConnect Console <span class="badge bg-dark ms-1 text-uppercase text-white small" style="font-size:0.65rem;">System Admin</span></a>
+            <div class="ms-auto">
+                <a href="index.html" class="btn btn-outline-light btn-sm fw-semibold">← Exit Terminal</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <!-- Section 1: At least 3 Key Statistics Components Dashboard Area -->
+        <section class="row g-3 mb-5 text-center">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3 bg-white">
+                    <h6 class="text-muted text-uppercase small fw-bold">Total Dispatches</h6>
+                    <h2 id="statTotal" class="fw-black text-dark mb-0">0</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3 bg-white">
+                    <h6 class="text-muted text-uppercase small fw-bold">Live Published</h6>
+                    <h2 id="statPublished" class="fw-black text-success mb-0">0</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3 bg-white">
+                    <h6 class="text-muted text-uppercase small fw-bold">Pending Validation</h6>
+                    <h2 id="statPending" class="fw-black text-warning mb-0">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-4">
+            <!-- Table Interface Listing Resources -->
+            <section class="col-xl-8">
+                <div class="card border-0 shadow-sm p-4 bg-white">
+                    <h4 class="fw-bold text-dark mb-3">Database Records Management</h4>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Company</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Management Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody">
+                                <!-- JS items populate here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Inline Resource Editor Component Modifiers Panel -->
+            <section class="col-xl-4">
+                <div class="card border-0 shadow-sm p-4 bg-white sticky-top" style="top: 20px;">
+                    <h4 class="fw-bold text-danger mb-1">Inline Modification</h4>
+                    <p class="text-muted small mb-3">Select a row record to update context contents.</p>
+                    
+                    <form id="editForm" class="d-none">
+                        <input type="hidden" id="editId">
+                        <div class="mb-2">
+                            <label class="small fw-bold">PR Title</label>
+                            <input type="text" id="editTitle" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="small fw-bold">Company Name</label>
+                            <input type="text" id="editCompany" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="small fw-bold">Category</label>
+                            <select id="editCategory" class="form-select form-select-sm" required>
+                                <option value="Technology">Technology</option>
+                                <option value="Business">Business</option>
+                                <option value="Environment">Environment</option>
+                                <option value="Health">Health</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="small fw-bold">Status Review State</label>
+                            <select id="editStatus" class="form-select form-select-sm" required>
+                                <option value="Pending">Pending Review</option>
+                                <option value="Published">Published Live</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small fw-bold">Main Summary Context</label>
+                            <textarea id="editContent" class="form-control form-control-sm" rows="3" required></textarea>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success btn-sm w-50 fw-bold">Save Changes</button>
+                            <button type="button" id="cancelEdit" class="btn btn-secondary btn-sm w-50">Cancel</button>
+                        </div>
+                    </form>
+                    <div id="editPlaceholder" class="text-center text-muted py-5 border rounded bg-light border-dashed">
+                        No active target selected.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

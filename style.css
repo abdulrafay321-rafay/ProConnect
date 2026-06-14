@@ -1,0 +1,27 @@
+/* Custom component stylistic fine-tunings */
+
+.navbar-btn-admin {
+    background-color: rgba(255, 255, 255, 0.15);
+    transition: background-color 0.2s ease-in-out;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.navbar-btn-admin:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.border-dashed {
+    border-style: dashed !important;
+}
+
+/* Enhancing dashboard layout card emphasis indicators */
+.fw-black {
+    font-weight: 800;
+}
+
+.table th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+}

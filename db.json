@@ -1,0 +1,23 @@
+{
+  "pressReleases": [
+    {
+      "id": "1",
+      "title": "Next-Gen AI Launch",
+      "company": "TechCorp Solutions",
+      "category": "Technology",
+      "publishDate": "2026-06-10",
+      "status": "Published",
+      "content": "TechCorp has officially announced its breakthrough artificial intelligence module designed for optimizing workflows."
+    },
+    {
+      "id": "2",
+      "title": "Eco-Friendly Packaging Initiative",
+      "company": "GreenPlanet Foods",
+      "category": "Environment",
+      "publishDate": "2026-06-12",
+      "status": "Pending",
+      "content": "GreenPlanet Foods is shifting all product lines to 100% biodegradable materials by the end of Q3."
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

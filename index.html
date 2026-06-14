@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrConnect - Public Panel</title>
+    <!-- Bootstrap 5 CDN for Bonus Marks -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🌐 PrConnect</a>
+            <div class="ms-auto">
+                <a href="index.html" class="btn btn-light btn-sm me-2 fw-semibold">Public View</a>
+                <a href="admin.html" class="btn navbar-btn-admin btn-sm fw-semibold text-white">Admin Dashboard →</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row g-4">
+            <!-- Left Column: Submit Press Release Form -->
+            <section class="col-lg-5">
+                <div class="card shadow-sm border-0 p-4">
+                    <h3 class="fw-bold text-primary mb-3">Submit Press Release</h3>
+                    
+                    <!-- Inline Form Validation Message Container -->
+                    <div id="formFeedback" class="mb-3 d-none"></div>
+
+                    <!-- Required 5 Form Fields Form -->
+                    <form id="prForm" novalidate>
+                        <div class="mb-3">
+                            <label for="title" class="form-label fw-semibold">PR Title</label>
+                            <input type="text" id="title" class="form-control" placeholder="e.g., Q3 Financial Report">
+                        </div>
+                        <div class="mb-3">
+                            <label for="company" class="form-label fw-semibold">Company Name</label>
+                            <input type="text" id="company" class="form-control" placeholder="e.g., Innovate LLC">
+                        </div>
+                        <div class="mb-3">
+                            <label for="category" class="form-label fw-semibold">Category</label>
+                            <select id="category" class="form-select">
+                                <option value="">Select Category</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Business">Business</option>
+                                <option value="Environment">Environment</option>
+                                <option value="Health">Health</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="publishDate" class="form-label fw-semibold">Target Release Date</label>
+                            <input type="date" id="publishDate" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="content" class="form-label fw-semibold">PR Content Brief</label>
+                            <textarea id="content" class="form-control" rows="4" placeholder="Write main announcement summary here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 fw-bold">Submit PR Application</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Column: Interactive Feed Display -->
+            <section class="col-lg-7">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold text-secondary mb-0">Live Announcements</h3>
+                    <!-- Mandatory Filter Control -->
+                    <div class="d-flex align-items-center">
+                        <label for="filterCategory" class="me-2 fw-semibold text-nowrap text-muted mb-0">Filter By:</label>
+                        <select id="filterCategory" class="form-select form-select-sm">
+                            <option value="All">All Categories</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Business">Business</option>
+                            <option value="Environment">Environment</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Async Loading / Error Status Indicators -->
+                <div id="loadingState" class="text-center py-5 d-none">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="text-muted mt-2">Fetching feed from PrConnect network...</p>
+                </div>
+                <div id="errorState" class="alert alert-danger text-center d-none" role="alert">
+                    ⚠️ Error: Unable to link up with database server. Please verify JSON Server status!
+                </div>
+
+                <!-- Dynamic Target List Box Container -->
+                <div id="prContainer" class="row row-cols-1 g-3"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src=
+    "app.js"></script>
+</body>
+</html>
